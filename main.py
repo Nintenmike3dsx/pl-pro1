@@ -165,10 +165,17 @@ export_button = tk.Button(root, text="Save Tasks", command=save_tasks, bg="Syste
 export_button.place(x=235, y=0)
 buttoncolor(export_button, "#068831", "SystemButtonFace")
 
-# Top menu bar
-menu_bar.add_cascade(label="Exit", command=exit_window)
-menu_bar.add_cascade(label="About", command=about)
-menu_bar.add_cascade(label="Clear Data", command=clear_data)
+# Top menu bar (macOS requires add_cascade to have a menu= submenu)
+file_menu = tk.Menu(menu_bar, tearoff=0)
+file_menu.add_command(label="Clear Data", command=clear_data)
+file_menu.add_separator()
+file_menu.add_command(label="Exit", command=exit_window)
+menu_bar.add_cascade(label="File", menu=file_menu)
+
+help_menu = tk.Menu(menu_bar, tearoff=0)
+help_menu.add_command(label="About", command=about)
+menu_bar.add_cascade(label="Help", menu=help_menu)
+
 root.config(menu=menu_bar)
 
 load_tasks() # will pull tasks but if not formatted right will get odd results
