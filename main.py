@@ -1,7 +1,7 @@
 # By Michael Arend - see readme for all sources
 import tkinter as tk
 import os
-import winsound
+import threading
 
 root = tk.Tk()
 root.title("To-Do List")
@@ -15,11 +15,18 @@ def buttoncolor(button, colorOnHover, colorOnLeave):
     button.bind("<Leave>", func=lambda e: button.config(background=colorOnLeave))
 
 # Optional Enhancement 2 - Button Audio
+def play(file):
+    import subprocess as sp
+    def _play():
+        sp.call(['afplay', file])
+    threading.Thread(target=_play, daemon=True).start()
+    
 def sound_check():
-    winsound.PlaySound('yay.wav', winsound.SND_ASYNC)
-
+    play('yay.wav')
+ 
 def sound_delete():
-    winsound.PlaySound('gone.wav', winsound.SND_ASYNC)
+    play('gone.wav')
+
 
 #background_image = tk.PhotoImage(file="background.png")     Add back in later if possible
 #background_image_id = canvas.create_image(400, 400, image=background_image)
